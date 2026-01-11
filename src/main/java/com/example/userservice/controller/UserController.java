@@ -1,6 +1,8 @@
 package com.example.userservice.controller;
 
 
+import com.example.userservice.dto.UserRequest;
+import com.example.userservice.dto.UserResponse;
 import com.example.userservice.entity.User;
 import com.example.userservice.service.UserService;
 import org.springframework.web.bind.annotation.*;
@@ -36,9 +38,12 @@ public class UserController {
     }
     // 📌 POST – User Ekleme
     @PostMapping
-    public User createUser(@RequestBody User user) {
+    public UserResponse createUser(@RequestBody UserRequest userREquest) {
         // Gelen user’ı Service’e gönderdik, Kaydedilen user’ı JSON olarak döndürdük
-        return userService.createUser(user);
+        User user = userService.createUser(userREquest);
+        UserResponse userResponse = new UserResponse();
+        userResponse.setName(user.getName());
+        return userResponse;
     }
     // 📌 PUT – User Güncelleme
     @PutMapping ("/{id}")

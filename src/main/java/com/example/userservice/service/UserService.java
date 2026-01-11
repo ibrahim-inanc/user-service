@@ -1,5 +1,6 @@
 package com.example.userservice.service;
 
+import com.example.userservice.dto.UserRequest;
 import com.example.userservice.entity.User;
 
 
@@ -40,8 +41,12 @@ public class UserService {
     // 📌 User Ekleme (POST)
     // Yeni bir user aldık
     // Veritabanına kaydettik
-    public User createUser(User user) {
-        return userRepository.save(user);
+    public User createUser(UserRequest user) {
+        User userEntity = new User();
+        userEntity.setName(user.getName());
+        userEntity.setEmail(user.getEmail());
+        userEntity.setAddress(user.getAddress());
+        return userRepository.save(userEntity);
     }
 
 
