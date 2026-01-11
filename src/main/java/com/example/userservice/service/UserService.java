@@ -3,10 +3,14 @@ package com.example.userservice.service;
 import com.example.userservice.entity.User;
 
 
+import com.example.userservice.exception.BaseException;
+import com.example.userservice.exception.ErrorMessage;
+import com.example.userservice.exception.MessageType;
 import com.example.userservice.repository.UserRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service // Bu sınıfın Service katmanı olduğunu söyledik
 // iş mantığı burdadır
@@ -26,8 +30,11 @@ public class UserService {
 
     // 📌 ID’ye Göre User Getirme.
     public User getUserById(Integer id) {
-        return userRepository.findById(id).orElseThrow(() -> new RuntimeException("User bulunamadı"));
-
+        Optional<User> user = userRepository.findById(id);
+        if (user.isEmpty()) {
+            throw new BaseException(new ErrorMessage(MessageType.NO_RECORD_EXIST, id.toString()));
+        }
+        return user.get();
     }
 
     // 📌 User Ekleme (POST)
